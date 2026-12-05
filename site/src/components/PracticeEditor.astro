@@ -172,6 +172,21 @@ const starterJson = JSON.stringify(starter).replace(/</g, '\\u003c');
       <span class="practice-feedback" data-practice-feedback role="status" aria-live="polite"></span>
     </div>
 
+    <div class="practice-result" data-practice-result hidden>
+      <div class="practice-result-head">
+        <span class="practice-result-title" data-practice-result-title></span>
+        <span class="practice-result-meta">статическая проверка</span>
+      </div>
+      <div class="practice-result-body">
+        <ul class="practice-result-list" data-practice-result-list></ul>
+        <div class="practice-result-output" data-practice-result-output hidden>
+          <span class="practice-result-output-label">Ожидаемый вывод</span>
+          <pre class="practice-result-output-code" data-practice-result-output-code></pre>
+        </div>
+        <p class="practice-result-hint" data-practice-result-hint hidden></p>
+      </div>
+    </div>
+
     <details class="practice-details" data-practice-hint-box hidden={!hint}>
       <summary>Подсказка</summary>
       <p data-practice-hint set:html={inline(hint)}></p>

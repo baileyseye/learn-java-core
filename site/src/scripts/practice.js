@@ -1374,6 +1374,61 @@ function setStatus(container, text, state = '') {
   if (state) status.classList.add(`is-${state}`);
 }
 
+function clearResult(container) {
+  const result = container.querySelector('[data-practice-result]');
+  if (!result) return;
+  result.hidden = true;
+  result.removeAttribute('data-state');
+  const title = result.querySelector('[data-practice-result-title]');
+  if (title) title.textContent = '';
+  const list = result.querySelector('[data-practice-result-list]');
+  if (list) list.replaceChildren();
+  const output = result.querySelector('[data-practice-result-output]');
+  if (output) output.hidden = true;
+  const code = result.querySelector('[data-practice-result-output-code]');
+  if (code) code.textContent = '';
+  const hint = result.querySelector('[data-practice-result-hint]');
+  if (hint) {
+    hint.hidden = true;
+    hint.textContent = '';
+  }
+}
+
+function renderResult(container, { state, title, items = [], expected = '', hint = '' }) {
+  const result = container.querySelector('[data-practice-result]');
+  if (!result) return;
+
+  result.hidden = false;
+  result.setAttribute('data-state', state);
+
+  const titleNode = result.querySelector('[data-practice-result-title]');
+  if (titleNode) titleNode.textContent = title;
+
+  const list = result.querySelector('[data-practice-result-list]');
+  if (list) {
+    list.replaceChildren(
+      ...items.map((text) => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        return item;
+      })
+    );
+  }
+
+  const output = result.querySelector('[data-practice-result-output]');
+  const code = result.querySelector('[data-practice-result-output-code]');
+  if (output && code) {
+    code.textContent = expected;
+    output.hidden = !expected;
+  }
+
+  const hintNode = result.querySelector('[data-practice-result-hint]');
+  if (hintNode) {
+    hintNode.textContent = hint;
+    hintNode.hidden = !hint;
+  }
+}
+
 async function createCodeEditor(container, draftKey, initial) {
   const mount = container.querySelector('[data-practice-codemirror]');
   if (!mount) return null;
@@ -1443,6 +1498,7 @@ async function createCodeEditor(container, draftKey, initial) {
             return;
           }
           if (!update.docChanged) return;
+          clearResult(container);
           setStatus(container, 'сохраняю…', 'saved');
           if (timer) clearTimeout(timer);
           const saveKey = container.getAttribute('data-practice-key') || draftKey;
@@ -1513,6 +1569,7 @@ function saveCurrentDraft(container, step = currentStep(container)) {
 }
 
 function updateStepView(container, step, index) {
+  clearResult(container);
   container.setAttribute('data-practice-key', step.key);
   container.setAttribute('data-practice-main', step.isMain ? 'true' : 'false');
   container.setAttribute('data-mode', step.mode);
@@ -1637,6 +1694,7 @@ function resetPractice(container) {
     input.value = starter;
   }
   removeDraft(key);
+  clearResult(container);
   setFeedback(container, 'Черновик сброшен. Можно начать заново.', 'warn');
 }
 
@@ -1651,10 +1709,17 @@ function checkPractice(container) {
   const key = step?.key ?? lessonId;
 
   saveDraft(key, code);
+  clearResult(container);
 
   if (mode === 'text') {
     const result = checkText(code, rules);
     if (!result.ok) {
+      renderResult(container, {
+        state: 'error',
+        title: 'Проверка не пройдена',
+        items: result.errors,
+        hint: 'Исправь замечания и проверь снова.'
+      });
       setFeedback(container, result.errors.join('\n'), 'error');
       setStatus(container, 'есть замечания', '');
       return;
@@ -1673,6 +1738,15 @@ function checkPractice(container) {
       setSolved(lessonId, true);
       markSolved(container, lessonId, true);
     }
+    const checks = ['Ответ сохранён'];
+    if ((rules.keywords ?? []).length) checks.push('Ключевые слова из задания найдены');
+    renderResult(container, {
+      state: 'ok',
+      title: 'Ответ засчитан',
+      items: checks,
+      hint: 'Это открытый вопрос: фактического вывода программы здесь нет.'
+    });
+
     const message = step && !step.isMain
       ? 'Шаг засчитан. Переходи к следующему шагу.'
       : (rules.keywords ?? []).length
@@ -1684,6 +1758,12 @@ function checkPractice(container) {
 
   const result = checkCode(code, solution, rules);
   if (!result.ok) {
+    renderResult(container, {
+      state: 'error',
+      title: 'Проверка не пройдена',
+      items: result.errors,
+      hint: 'Исправь замечания и проверь снова.'
+    });
     setFeedback(container, result.errors.join('\n'), 'error');
     setStatus(container, 'есть замечания');
     return;
@@ -1707,7 +1787,26 @@ function checkPractice(container) {
   const warning = result.warnings?.length ? ` ${result.warnings.join(' ')}` : '';
   const suffix = step && !step.isMain
     ? ' Переходи к следующему шагу.'
-    : ' Проверь вывод и отметь урок пройденным.';
+    : ' Ожидаемый вывод — ниже. Отметь урок пройденным.';
+
+  const expectedOutput =
+    step?.expected ||
+    container.querySelector('[data-practice-expected-code]')?.textContent?.trim() ||
+    '';
+  const checks = [
+    'Скобки и кавычки сбалансированы',
+    'Заготовок TODO не осталось',
+    'Обязательные конструкции найдены'
+  ];
+  if (result.warnings?.length) checks.push(...result.warnings);
+  renderResult(container, {
+    state: 'ok',
+    title: 'Проверка пройдена',
+    items: checks,
+    expected: expectedOutput,
+    hint: 'Java-код не выполняется в браузере. Ожидаемый вывод взят из задания; фактический запусти в IDE и сверь.'
+  });
+
   setFeedback(container, `Похоже на решение!${warning}${suffix}`, 'ok');
 }
 
@@ -1735,6 +1834,7 @@ function initStepPractice(container, steps) {
 
     let timer = null;
     input.addEventListener('input', () => {
+      clearResult(container);
       setStatus(container, 'сохраняю…', 'saved');
       if (timer) clearTimeout(timer);
       const saveStep = currentStep(container);
@@ -1789,6 +1889,7 @@ function initPractice(container) {
 
     let timer = null;
     input.addEventListener('input', () => {
+      clearResult(container);
       setStatus(container, 'сохраняю…', 'saved');
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {

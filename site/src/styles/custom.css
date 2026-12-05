@@ -3073,3 +3073,133 @@ body[data-mobile-menu-expanded] .main-frame {
     transition: none;
   }
 }
+
+/* ===== результат проверки практики ===== */
+
+.practice-result {
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--course-green) 32%, var(--course-border));
+  border-radius: var(--course-radius-sm);
+  background: var(--course-card);
+}
+
+.practice-result[data-state='error'] {
+  border-color: color-mix(in srgb, var(--course-red) 35%, var(--course-border));
+}
+
+.practice-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--course-border);
+  background: color-mix(in srgb, var(--course-paper-2) 65%, var(--course-card));
+}
+
+.practice-result-title {
+  color: var(--course-ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.practice-result-title::before {
+  content: '✓';
+  margin-right: 0.45rem;
+  color: var(--course-green);
+  font-weight: 800;
+}
+
+.practice-result[data-state='error'] .practice-result-title::before {
+  content: '×';
+  color: var(--course-red);
+}
+
+.practice-result-meta {
+  color: var(--course-muted);
+  font-family: var(--sl-font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.practice-result-body {
+  padding: 0.75rem 0.85rem 0.8rem;
+}
+
+.practice-result-list {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice-result-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  color: var(--course-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.practice-result-list li::before {
+  content: '✓';
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--course-green);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.practice-result[data-state='error'] .practice-result-list li::before {
+  content: '×';
+  color: var(--course-red);
+}
+
+.practice-result-output {
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--course-border);
+  border-radius: 8px;
+  background: var(--practice-code-bg);
+}
+
+.practice-result-output-label {
+  display: block;
+  padding: 0.4rem 0.7rem;
+  border-bottom: 1px solid var(--course-border);
+  color: var(--course-muted);
+  font-family: var(--sl-font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.practice-result-output-code {
+  max-width: none;
+  margin: 0 !important;
+  padding: 0.65rem 0.7rem;
+  overflow-x: auto;
+  border: 0 !important;
+  background: var(--practice-code-bg) !important;
+  color: var(--practice-code-fg);
+  font-family: var(--sl-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.practice-result-hint {
+  margin: 0.65rem 0 0;
+  color: var(--course-muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
