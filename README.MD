@@ -4,7 +4,7 @@
 
 В репозитории появился полноценный сайт-курс на **Astro Starlight**: 8 модулей, 58 уроков, 93 Java-файла, упражнения и самопроверка.
 
-**Сайт:** https://baileyseye.github.io/learn-java-core/ (после первого деплоя)
+**Сайт:** https://baileyseye.github.io/learn-java-core
 
 <table>
   <tr>
