@@ -34,6 +34,7 @@ export default defineConfig({
       pagination: false,
       customCss: ['./site/src/styles/custom.css'],
       components: {
+        Header: './site/src/components/Header.astro',
         Footer: './site/src/components/Footer.astro',
         PageTitle: './site/src/components/PageTitle.astro',
         ThemeSelect: './site/src/components/ThemeSelect.astro'

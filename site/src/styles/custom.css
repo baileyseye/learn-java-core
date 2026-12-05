@@ -2786,3 +2786,290 @@ button[data-open-modal] kbd {
     animation: none !important;
   }
 }
+
+/* =========================================================
+   LAYOUT: центральная колонка, выдвижное меню, компактное TOC
+   ========================================================= */
+
+:root {
+  --sl-content-width: 64rem;
+  --sl-content-margin-inline: auto;
+}
+
+html[data-has-sidebar] {
+  --sl-content-inline-start: 0rem;
+}
+
+/* Центральная колонка больше не сдвигается сайдбаром. */
+.main-frame {
+  padding-inline-start: 0 !important;
+  transition: filter 0.25s ease;
+}
+
+.main-pane {
+  width: 100% !important;
+}
+
+.sl-container {
+  margin-inline: auto !important;
+}
+
+/* ===== шапка и кнопка меню ===== */
+
+.course-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  min-width: 0;
+}
+
+.course-header-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.course-header-main > .header {
+  height: 100%;
+}
+
+.menu-toggle {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.2rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--course-border);
+  border-radius: 999px;
+  background: var(--course-card);
+  color: var(--course-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: var(--course-accent);
+  color: var(--course-accent);
+  background: var(--course-card);
+}
+
+.menu-toggle-icon {
+  display: grid;
+  gap: 3px;
+  width: 1rem;
+}
+
+.menu-toggle-icon span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.22s ease,
+    opacity 0.16s ease;
+}
+
+body[data-mobile-menu-expanded] .menu-toggle-icon span:nth-child(1) {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+body[data-mobile-menu-expanded] .menu-toggle-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+body[data-mobile-menu-expanded] .menu-toggle-icon span:nth-child(3) {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+html:not([data-has-sidebar]) .menu-toggle {
+  display: none;
+}
+
+/* Прячем встроенную мобильную кнопку: у нас своя, всегда доступная. */
+.sidebar starlight-menu-button {
+  display: none !important;
+}
+
+/* ===== выдвижное левое меню ===== */
+
+.sidebar-pane {
+  visibility: hidden !important;
+  z-index: calc(var(--sl-z-index-navbar) + 1);
+  width: min(21rem, 88vw) !important;
+  padding-bottom: 1.5rem;
+  border-inline-end: 1px solid var(--course-border) !important;
+  background: var(--course-card) !important;
+  box-shadow: 30px 0 70px -46px rgba(15, 23, 42, 0.55);
+  transform: translateX(-104%);
+  transition:
+    transform 0.26s ease,
+    visibility 0.26s ease;
+}
+
+body[data-mobile-menu-expanded] .sidebar-pane {
+  visibility: visible !important;
+  transform: translateX(0);
+}
+
+.sidebar-content {
+  padding-top: 1.25rem;
+}
+
+body[data-mobile-menu-expanded] {
+  overflow: hidden;
+}
+
+/* Затемнение и размытие центрального блока, пока открыто меню. */
+body[data-mobile-menu-expanded] .main-frame {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.nav-scrim {
+  position: fixed;
+  inset: var(--sl-nav-height) 0 0;
+  z-index: var(--sl-z-index-menu);
+  background: rgba(9, 14, 22, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+:root[data-theme='light'] .nav-scrim {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.nav-scrim[data-visible] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== «На этой странице» — маленькая плавающая кнопка ===== */
+
+@media (min-width: 72rem) {
+  :root[data-has-toc] .sl-container {
+    max-width: min(var(--sl-content-width), calc(100vw - 24rem));
+  }
+
+  .right-sidebar-container {
+    width: 0 !important;
+    order: 2;
+  }
+
+  .right-sidebar {
+    position: static !important;
+    width: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+  }
+
+  .right-sidebar-panel {
+    display: none !important;
+  }
+
+  .right-sidebar-container .lg\:sl-hidden {
+    display: block !important;
+  }
+
+  mobile-starlight-toc nav {
+    position: fixed !important;
+    top: calc(var(--sl-nav-height) + 1rem) !important;
+    inset-inline: auto 1.25rem !important;
+    width: auto !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  mobile-starlight-toc details {
+    position: relative;
+  }
+
+  mobile-starlight-toc summary {
+    display: flex !important;
+    height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  mobile-starlight-toc .toggle {
+    padding: 0.45rem 0.85rem !important;
+    border: 1px solid var(--course-border) !important;
+    border-radius: 999px !important;
+    background: color-mix(in srgb, var(--course-card) 86%, transparent) !important;
+    box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    font-size: 0.76rem !important;
+    font-weight: 600;
+  }
+
+  mobile-starlight-toc .toggle:hover {
+    border-color: var(--course-accent) !important;
+  }
+
+  mobile-starlight-toc .toggle .caret {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  mobile-starlight-toc .display-current {
+    display: none !important;
+  }
+
+  mobile-starlight-toc .dropdown {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 0.55rem);
+    width: 18rem;
+    max-height: min(65vh, 32rem);
+    margin: 0 !important;
+    padding: 0.6rem 0.8rem;
+    overflow-y: auto;
+    border: 1px solid var(--course-border) !important;
+    border-radius: 14px;
+    background: var(--course-card) !important;
+    box-shadow: var(--course-shadow);
+  }
+}
+
+/* ===== мобильная шапка ===== */
+
+@media (max-width: 50rem) {
+  .course-header {
+    gap: 0.5rem;
+  }
+
+  .menu-toggle {
+    width: 2.2rem;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .menu-toggle-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-pane,
+  .nav-scrim,
+  .main-frame,
+  .menu-toggle-icon span {
+    transition: none;
+  }
+}

@@ -1,0 +1,27 @@
+---
+import Default from '@astrojs/starlight/components/Header.astro';
+---
+
+<div class="course-header">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="starlight__sidebar"
+    aria-label="Открыть меню"
+  >
+    <span class="menu-toggle-icon" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span class="menu-toggle-label">Меню</span>
+  </button>
+  <div class="course-header-main">
+    <Default />
+  </div>
+</div>
+
+<script>
+  import '../scripts/nav.js';
+</script>
