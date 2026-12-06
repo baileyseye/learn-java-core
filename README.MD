@@ -164,3 +164,7 @@ Workflow `.github/workflows/deploy-course.yml` собирает сайт и пу
     - **Ключевые Концепции:**
         - Методы сервиса для создания и обновления объектов.
         - Использование конструкторов и методов геттер/сеттер для управления объектами.
+
+---
+
+<img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=56bf9c6b-8f73-4423-9e55-3036519937d4" />
