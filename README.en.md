@@ -19,11 +19,11 @@ The repository now contains a full course website built on **Astro Starlight**: 
   <tr>
     <td align="center" width="50%">
       <img src="screenshots/new-home.png" alt="Course home page" width="100%"><br>
-      <b>Home</b> — the route, progress and nine cards: eight modules and “What’s next”
+      <b>Home</b>: the route, progress and nine cards: eight modules and “What’s next”
     </td>
     <td align="center" width="50%">
       <img src="screenshots/new-lesson.png" alt="HelloWorld lesson page" width="100%"><br>
-      <b>Lesson</b> — goal, ideas, real code, practice and self-check
+      <b>Lesson</b>: goal, ideas, real code, practice and self-check
     </td>
   </tr>
 </table>
@@ -50,7 +50,7 @@ The Java sources stay in `src/main/java` and are the single source of truth. The
 
 Interactive practice is checked on the client: syntax, bracket balance, required constructs and similarity to the reference solution. Running the JVM fully in the browser requires a separate sandbox server, so the check is structural: it catches typical mistakes but does not execute code.
 
-If a task requires several new actions at once, you can add `steps` to the practice in `site/src/data/practice.mjs` — short preparatory tasks before the main one. They are shown as tabs, have their own drafts and checks, and the lesson is marked as completed only after the main task:
+If a task requires several new actions at once, you can add `steps` to the practice in `site/src/data/practice.mjs`: short preparatory tasks before the main one. They are shown as tabs, have their own drafts and checks, and the lesson is marked as completed only after the main task:
 
 ```js
 arrays: {
@@ -83,8 +83,8 @@ npm run capture      # refresh the expected program output (requires JDK 17+)
 
 The project ships shared Run Configurations (the `.run/` folder):
 
-- **Frontend: dev** — runs `npm run dev` and the Astro dev server;
-- **Frontend: build** — builds the production version into `dist/`.
+- **Frontend: dev** runs `npm run dev` and the Astro dev server;
+- **Frontend: build** builds the production version into `dist/`.
 
 Select `Frontend: dev` from the configuration list and press **Run** (`Shift+F10`). The site address appears in the console: `http://localhost:4321/learn-java-core/`.
 
