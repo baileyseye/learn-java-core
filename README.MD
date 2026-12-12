@@ -1,5 +1,14 @@
 # Обучение Java: Road Map
 
+**[Русский](README.MD)** · [English](README.en.md)
+
+<p align="left">
+  <a href="https://github.com/baileyseye/learn-java-core/actions/workflows/deploy-course.yml"><img src="https://github.com/baileyseye/learn-java-core/actions/workflows/deploy-course.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">
+  <img src="https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white" alt="Java 21">
+  <img src="https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github" alt="Demo">
+</p>
+
 ## Новый курс
 
 В репозитории появился полноценный сайт-курс на **Astro Starlight**: 8 модулей, 58 уроков, 93 Java-файла, упражнения и самопроверка.
